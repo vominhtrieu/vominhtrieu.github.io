@@ -705,9 +705,16 @@
     });
   }
 
+  function syncBookPose(poseState, poseMs = BASE_TURN_MS) {
+    assembly.style.setProperty('--pose-ms', `${Math.round(poseMs)}ms`);
+    assembly.dataset.state = String(poseState);
+  }
+
   function updateHUD() {
     const displayState = targetState;
-    assembly.dataset.state = String(displayState);
+    if (!activeTurn && currentState === targetState) {
+      syncBookPose(currentState, BASE_TURN_MS);
+    }
     updateActiveFaces();
     spreadLabel.textContent = SPREAD_LABELS[displayState] || '';
     btnPrev.hidden = displayState === 0;
@@ -804,6 +811,11 @@
       rafId: 0
     };
     activeTurn = turn;
+
+    // Only slide the book into closed front/back cover position when the cover leaf ITSELF is flipping
+    // (keeps the open book steady while inner pages riffle back to cover!)
+    const nextPhysicalState = goingForward ? currentState + 1 : currentState - 1;
+    syncBookPose(nextPhysicalState, turn.duration);
 
     function tick(now) {
       if (activeTurn !== turn) return;

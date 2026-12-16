@@ -894,7 +894,20 @@
       await navigator.clipboard.writeText(text);
       showToast(label || `Copied: ${text}`);
     } catch {
-      showToast(text);
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label || `Copied: ${text}`);
+      } catch {
+        showToast(text);
+      }
     }
   }
 
@@ -913,13 +926,8 @@
   }
 
   btnShare.addEventListener('click', () => {
-    const summary = [
-      'Trieu Vo — Software Engineer (5 yrs)',
-      'Employment Hero (Hero Clear $2B+ processed · 2024 Rookie of the Year)',
-      'Email: minhtrieuvo600@gmail.com | Phone: (+84) 396-210-035',
-      'GitHub: https://github.com/vominhtrieu | LinkedIn: https://linkedin.com/in/vominhtrieu'
-    ].join('\n');
-    copyText(summary, 'Copied Trieu Vo CV contact card!');
+    const shareUrl = window.location.protocol === 'file:' ? 'https://trieuvo.com/' : window.location.href;
+    copyText(shareUrl, `Link copied: ${shareUrl}`);
   });
 
   dotBtns.forEach((btn) => {

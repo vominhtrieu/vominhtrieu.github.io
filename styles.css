@@ -660,7 +660,8 @@ html, body {
   transform: rotate(3deg);
 }
 
-/* Realistic paper turning shade overlay */
+/* Realistic paper turning shade overlay (stays BELOW page content, stickers & postcard
+   so lighting stays 100% uniform across every protruding sticker/postcard!) */
 .face::after {
   content: '';
   position: absolute;
@@ -668,16 +669,16 @@ html, body {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 420ms ease;
-  z-index: 25;
+  transition: opacity 320ms ease;
+  z-index: 3;
 }
 
 .face-front::after {
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.04) 24%, rgba(255, 255, 255, 0.12) 60%, rgba(0, 0, 0, 0.08) 100%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.03) 26%, rgba(255, 255, 255, 0.08) 62%, rgba(0, 0, 0, 0.05) 100%);
 }
 
 .face-back::after {
-  background: linear-gradient(270deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.04) 24%, rgba(255, 255, 255, 0.12) 60%, rgba(0, 0, 0, 0.08) 100%);
+  background: linear-gradient(270deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.03) 26%, rgba(255, 255, 255, 0.08) 62%, rgba(0, 0, 0, 0.05) 100%);
 }
 
 .leaf.turning .face::after {

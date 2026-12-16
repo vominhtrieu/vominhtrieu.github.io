@@ -674,15 +674,31 @@
     updateScale();
   }
 
+  const TURN_MS = 840;
+  const HALF_TURN_MS = 420;
+  const leafTimers = new WeakMap();
+  let settleTimer = null;
+
+  function clearLeafTimers(leaf) {
+    const t = leafTimers.get(leaf);
+    if (!t) return;
+    clearTimeout(t.start);
+    clearTimeout(t.mid);
+    clearTimeout(t.end);
+    leafTimers.delete(leaf);
+  }
+
   function updateStackZ() {
     leaves.forEach((leaf, idx) => {
       const flipped = idx < currentState;
       // Positive world-Z separation (applied BEFORE rotateY so top leaf always faces camera!)
-      const zUnflipped = (TOTAL_LEAVES - idx) * 1.2;
-      const zFlipped = (idx + 1) * 1.2;
+      const zUnflipped = (TOTAL_LEAVES - idx) * 2.0;
+      const zFlipped = (idx + 1) * 2.0;
       leaf.style.setProperty('--leaf-z', `${zUnflipped.toFixed(2)}px`);
       leaf.style.setProperty('--leaf-z-flipped', `${zFlipped.toFixed(2)}px`);
       leaf.classList.toggle('flipped', flipped);
+      leaf.classList.toggle('show-back', flipped);
+      leaf.classList.toggle('buried-left', idx < currentState - 1);
     });
   }
 
@@ -769,23 +785,43 @@
 
     // Stagger turns cleanly when jumping multiple pages
     isAnimating = true;
+    // Un-bury the incoming destination left page immediately when flipping backward
+    if (direction === -1 && clamped > 0) {
+      leaves[clamped - 1].classList.remove('buried-left');
+    }
+
     indicesToTurn.forEach((leafIdx, stepIdx) => {
       const leaf = leaves[leafIdx];
-      setTimeout(() => {
+      clearLeafTimers(leaf);
+      const delay = stepIdx * 90;
+      const goingForward = direction === 1;
+
+      const startTimer = setTimeout(() => {
+        leaf.classList.remove('buried-left');
         leaf.classList.add('turning');
         leaf.style.zIndex = String(220 + stepIdx);
-        leaf.classList.toggle('flipped', direction === 1);
-        setTimeout(() => {
-          leaf.classList.remove('turning');
-          leaf.style.zIndex = '';
-        }, 940);
-      }, stepIdx * 95);
+        leaf.classList.toggle('flipped', goingForward);
+      }, delay);
+
+      // Swap face visibility right at 90deg edge-on so iOS WebKit never shows mirrored backfaces
+      const midTimer = setTimeout(() => {
+        leaf.classList.toggle('show-back', goingForward);
+      }, delay + HALF_TURN_MS);
+
+      const endTimer = setTimeout(() => {
+        leaf.classList.remove('turning');
+        leaf.style.zIndex = '';
+        leaf.classList.toggle('buried-left', leafIdx < currentState - 1);
+      }, delay + TURN_MS + 40);
+
+      leafTimers.set(leaf, { start: startTimer, mid: midTimer, end: endTimer });
     });
 
-    setTimeout(() => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
       updateStackZ();
       isAnimating = false;
-    }, indicesToTurn.length * 95 + 950);
+    }, indicesToTurn.length * 90 + TURN_MS + 60);
   }
 
   function showToast(msg) {

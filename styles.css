@@ -23,8 +23,8 @@
   --ink-muted: #5a574f;
   --kraft: #efe1cc;
 
-  --turn-duration: 920ms;
-  --turn-ease: cubic-bezier(0.32, 0.08, 0.24, 1);
+  --turn-duration: 840ms;
+  --turn-ease: cubic-bezier(0.45, 0.05, 0.55, 0.95);
 
   --tilt-x: 0deg;
   --tilt-y: 0deg;
@@ -532,6 +532,9 @@ html, body {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transform-style: flat;
+  -webkit-transform-style: flat;
+  isolation: isolate;
   overflow: hidden;
   pointer-events: none;
   user-select: text;
@@ -542,6 +545,7 @@ html, body {
 }
 
 .face-front {
+  transform: translateZ(1px);
   border-radius: 3px var(--page-radius) var(--page-radius) 3px;
   box-shadow:
     inset 1px 0 0 rgba(255, 255, 255, 0.35),
@@ -549,11 +553,26 @@ html, body {
 }
 
 .face-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
   border-radius: var(--page-radius) 3px 3px var(--page-radius);
   box-shadow:
     inset -1px 0 0 rgba(255, 255, 255, 0.35),
     -6px 10px 26px rgba(10, 26, 17, 0.28);
+}
+
+/* Explicit backface visibility guard for iOS Safari / WKWebView (Messenger, Instagram)
+   where GPU-promoted children otherwise ignore backface-visibility: hidden */
+.leaf:not(.show-back) .face-back {
+  visibility: hidden !important;
+}
+
+.leaf.show-back .face-front {
+  visibility: hidden !important;
+}
+
+/* Hide buried pages underneath the top left page so WebKit never z-fights */
+.leaf.buried-left:not(.turning) .face-back {
+  visibility: hidden !important;
 }
 
 /* Allow stickers / postcards / gatefolds to intentionally overflow selected faces */

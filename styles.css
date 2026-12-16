@@ -514,6 +514,7 @@ html, body {
   transition: transform var(--turn-duration) var(--turn-ease);
   transform: translateZ(var(--leaf-z, 0px)) rotateY(0deg);
   z-index: var(--z-closed);
+  pointer-events: none;
   will-change: transform;
 }
 
@@ -532,7 +533,12 @@ html, body {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: hidden;
+  pointer-events: none;
   user-select: text;
+}
+
+.face.is-active {
+  pointer-events: auto;
 }
 
 .face-front {

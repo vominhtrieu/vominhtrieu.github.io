@@ -686,8 +686,18 @@
     });
   }
 
+  function updateActiveFaces() {
+    leaves.forEach((leaf, idx) => {
+      const front = leaf.querySelector('.face-front');
+      const back = leaf.querySelector('.face-back');
+      if (front) front.classList.toggle('is-active', idx === currentState);
+      if (back) back.classList.toggle('is-active', idx === currentState - 1);
+    });
+  }
+
   function updateHUD() {
     assembly.dataset.state = String(currentState);
+    updateActiveFaces();
     spreadLabel.textContent = SPREAD_LABELS[currentState] || '';
     btnPrev.hidden = currentState === 0;
     btnNext.hidden = currentState === TOTAL_LEAVES;

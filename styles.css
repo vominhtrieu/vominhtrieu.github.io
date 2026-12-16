@@ -511,7 +511,6 @@ html, body {
   height: var(--page-h);
   transform-origin: left center;
   transform-style: preserve-3d;
-  transition: transform var(--turn-duration) var(--turn-ease);
   transform: translateZ(var(--leaf-z, 0px)) rotateY(0deg);
   z-index: var(--z-closed);
   pointer-events: none;
@@ -521,6 +520,10 @@ html, body {
 .leaf.flipped {
   transform: translateZ(var(--leaf-z-flipped, 0px)) rotateY(-180deg);
   z-index: var(--z-open);
+}
+
+.leaf.turning {
+  z-index: 260 !important;
 }
 
 .leaf.turning {

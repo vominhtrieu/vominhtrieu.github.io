@@ -88,13 +88,15 @@
       }
       if (isMobile) {
         // Map desktop spread -> matching mobile stop
-        const found = MOBILE_STOPS.findIndex((s) => s.state === currentState);
+        const found = MOBILE_STOPS.findIndex((s) => s.state === targetState);
         mobileIndex = found >= 0 ? found : 0;
         document.documentElement.style.setProperty('--tilt-x', '0deg');
         document.documentElement.style.setProperty('--tilt-y', '0deg');
       } else {
-        currentState = MOBILE_STOPS[mobileIndex]?.state ?? currentState;
+        targetState = MOBILE_STOPS[mobileIndex]?.state ?? targetState;
+        currentState = targetState;
         assembly.removeAttribute('data-mobile-focus');
+        updateStackZ();
       }
       updateHUD();
     }
@@ -660,8 +662,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. 3D MULTI-LEAF BOOK STATE MACHINE
+     9. 3D MULTI-LEAF BOOK STATE MACHINE (RAF PARABOLIC FLIP QUEUE)
      ------------------------------------------------------------------------ */
+  const BASE_TURN_MS = 680;
+  let targetState = 0;       // Where the user wants to end up (supports rapid clicks)
+  let activeTurn = null;     // { leaf, leafIdx, goingForward, startTime, duration, swapped, rafId }
+
   function setGatefold(open) {
     gatefoldOpen = open;
     gatefoldPanel.classList.toggle('open', open);
@@ -674,28 +680,15 @@
     updateScale();
   }
 
-  const TURN_MS = 840;
-  const HALF_TURN_MS = 420;
-  const leafTimers = new WeakMap();
-  let settleTimer = null;
-
-  function clearLeafTimers(leaf) {
-    const t = leafTimers.get(leaf);
-    if (!t) return;
-    clearTimeout(t.start);
-    clearTimeout(t.mid);
-    clearTimeout(t.end);
-    leafTimers.delete(leaf);
-  }
-
   function updateStackZ() {
     leaves.forEach((leaf, idx) => {
       const flipped = idx < currentState;
-      // Positive world-Z separation (applied BEFORE rotateY so top leaf always faces camera!)
-      const zUnflipped = (TOTAL_LEAVES - idx) * 2.0;
-      const zFlipped = (idx + 1) * 2.0;
+      const zUnflipped = (TOTAL_LEAVES - idx) * 1.0;
+      const zFlipped = (idx + 1) * 1.0;
       leaf.style.setProperty('--leaf-z', `${zUnflipped.toFixed(2)}px`);
       leaf.style.setProperty('--leaf-z-flipped', `${zFlipped.toFixed(2)}px`);
+      leaf.style.transform = '';
+      leaf.classList.remove('turning');
       leaf.classList.toggle('flipped', flipped);
       leaf.classList.toggle('show-back', flipped);
       leaf.classList.toggle('buried-left', idx < currentState - 1);
@@ -703,20 +696,22 @@
   }
 
   function updateActiveFaces() {
+    const shown = targetState;
     leaves.forEach((leaf, idx) => {
       const front = leaf.querySelector('.face-front');
       const back = leaf.querySelector('.face-back');
-      if (front) front.classList.toggle('is-active', idx === currentState);
-      if (back) back.classList.toggle('is-active', idx === currentState - 1);
+      if (front) front.classList.toggle('is-active', idx === shown);
+      if (back) back.classList.toggle('is-active', idx === shown - 1);
     });
   }
 
   function updateHUD() {
-    assembly.dataset.state = String(currentState);
+    const displayState = targetState;
+    assembly.dataset.state = String(displayState);
     updateActiveFaces();
-    spreadLabel.textContent = SPREAD_LABELS[currentState] || '';
-    btnPrev.hidden = currentState === 0;
-    btnNext.hidden = currentState === TOTAL_LEAVES;
+    spreadLabel.textContent = SPREAD_LABELS[displayState] || '';
+    btnPrev.hidden = displayState === 0;
+    btnNext.hidden = displayState === TOTAL_LEAVES;
 
     if (isMobile) {
       const stop = MOBILE_STOPS[mobileIndex] || MOBILE_STOPS[0];
@@ -730,8 +725,8 @@
 
     dotBtns.forEach((btn) => {
       const idx = Number(btn.dataset.goto);
-      btn.classList.toggle('active', idx === currentState);
-      btn.setAttribute('aria-current', idx === currentState ? 'page' : 'false');
+      btn.classList.toggle('active', idx === displayState);
+      btn.setAttribute('aria-current', idx === displayState ? 'page' : 'false');
     });
   }
 
@@ -743,7 +738,7 @@
 
     mobileIndex = clamped;
     const stop = MOBILE_STOPS[mobileIndex];
-    if (stop.state !== currentState) {
+    if (stop.state !== targetState) {
       goToState(stop.state);
     } else {
       updateHUD();
@@ -752,12 +747,12 @@
 
   function stepNext() {
     if (isMobile) goToMobileIndex(mobileIndex + 1);
-    else goToState(currentState + 1);
+    else goToState(targetState + 1);
   }
 
   function stepPrev() {
     if (isMobile) goToMobileIndex(mobileIndex - 1);
-    else goToState(currentState - 1);
+    else goToState(targetState - 1);
   }
 
   function goHome() {
@@ -765,63 +760,124 @@
     else goToState(0);
   }
 
+  function desiredTurnDuration(remaining) {
+    if (remaining >= 3) return 240;
+    if (remaining === 2) return 360;
+    return BASE_TURN_MS;
+  }
+
+  function pumpNextFlip() {
+    if (activeTurn) return;
+    if (currentState === targetState) {
+      isAnimating = false;
+      updateStackZ();
+      return;
+    }
+
+    isAnimating = true;
+    const remaining = Math.abs(targetState - currentState);
+    const goingForward = targetState > currentState;
+    const leafIdx = goingForward ? currentState : currentState - 1;
+    const leaf = leaves[leafIdx];
+
+    // Reveal the underlying left page cleanly before lifting the top left leaf backward
+    if (!goingForward && leafIdx > 0) {
+      leaves[leafIdx - 1].classList.remove('buried-left');
+    }
+    leaf.classList.remove('buried-left');
+    leaf.classList.add('turning');
+
+    const zUnflipped = (TOTAL_LEAVES - leafIdx) * 1.0;
+    const zFlipped = (leafIdx + 1) * 1.0;
+    const startZ = goingForward ? zUnflipped : zFlipped;
+    const endZ = goingForward ? zFlipped : zUnflipped;
+    const fromDeg = goingForward ? 0 : -180;
+    const toDeg = goingForward ? -180 : 0;
+
+    const turn = {
+      leaf,
+      leafIdx,
+      goingForward,
+      startTime: null,
+      duration: desiredTurnDuration(remaining),
+      swapped: false,
+      rafId: 0
+    };
+    activeTurn = turn;
+
+    function tick(now) {
+      if (activeTurn !== turn) return;
+      if (turn.startTime === null) turn.startTime = now;
+      const raw = Math.max(0, Math.min(1, (now - turn.startTime) / turn.duration));
+      // Symmetric cosine ease-in-out: crosses exact 0.5 (-90deg) at raw = 0.5
+      const p = 0.5 - 0.5 * Math.cos(raw * Math.PI);
+      const deg = fromDeg + (toDeg - fromDeg) * p;
+      const lift = Math.sin(p * Math.PI) * 24;
+      const z = startZ + (endZ - startZ) * p + lift;
+
+      leaf.style.transform = `translateZ(${z.toFixed(2)}px) rotateY(${deg.toFixed(2)}deg)`;
+
+      // Frame-accurate backface swap on the EXACT same frame the leaf crosses -90deg
+      if (!turn.swapped && p >= 0.5) {
+        turn.swapped = true;
+        leaf.classList.toggle('show-back', goingForward);
+      }
+
+      if (raw < 1) {
+        turn.rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      // Land cleanly on opposite stack
+      currentState = goingForward ? currentState + 1 : currentState - 1;
+      leaf.style.transform = '';
+      leaf.classList.toggle('flipped', goingForward);
+      leaf.classList.toggle('show-back', goingForward);
+      leaf.classList.remove('turning');
+
+      if (goingForward && leafIdx > 0) {
+        leaves[leafIdx - 1].classList.add('buried-left');
+      }
+
+      activeTurn = null;
+      if (currentState !== targetState) {
+        pumpNextFlip();
+      } else {
+        isAnimating = false;
+        updateStackZ();
+      }
+    }
+
+    turn.rafId = requestAnimationFrame(tick);
+  }
+
   function goToState(target) {
     const clamped = Math.max(0, Math.min(TOTAL_LEAVES, target));
-    if (clamped === currentState) return;
+    if (clamped === targetState) return;
 
     if (gatefoldOpen) setGatefold(false);
 
-    const prev = currentState;
-    const direction = clamped > prev ? 1 : -1;
-    const indicesToTurn = [];
-    if (direction === 1) {
-      for (let i = prev; i < clamped; i++) indicesToTurn.push(i);
-    } else {
-      for (let i = prev - 1; i >= clamped; i--) indicesToTurn.push(i);
-    }
-
-    currentState = clamped;
+    targetState = clamped;
     updateHUD();
 
-    // Stagger turns cleanly when jumping multiple pages
-    isAnimating = true;
-    // Un-bury the incoming destination left page immediately when flipping backward
-    if (direction === -1 && clamped > 0) {
-      leaves[clamped - 1].classList.remove('buried-left');
+    // If a leaf is already flipping, smoothly accelerate it (preserving current progress)
+    // so rapid clicks feel snappy while ALWAYS visibly flipping every single leaf!
+    if (activeTurn) {
+      const nextDur = desiredTurnDuration(Math.abs(targetState - currentState));
+      if (nextDur < activeTurn.duration) {
+        if (activeTurn.startTime !== null) {
+          const now = performance.now();
+          const progress = Math.max(0, Math.min(0.95, (now - activeTurn.startTime) / activeTurn.duration));
+          activeTurn.duration = nextDur;
+          activeTurn.startTime = now - progress * nextDur;
+        } else {
+          activeTurn.duration = nextDur;
+        }
+      }
+      return;
     }
 
-    indicesToTurn.forEach((leafIdx, stepIdx) => {
-      const leaf = leaves[leafIdx];
-      clearLeafTimers(leaf);
-      const delay = stepIdx * 90;
-      const goingForward = direction === 1;
-
-      const startTimer = setTimeout(() => {
-        leaf.classList.remove('buried-left');
-        leaf.classList.add('turning');
-        leaf.style.zIndex = String(220 + stepIdx);
-        leaf.classList.toggle('flipped', goingForward);
-      }, delay);
-
-      // Swap face visibility right at 90deg edge-on so iOS WebKit never shows mirrored backfaces
-      const midTimer = setTimeout(() => {
-        leaf.classList.toggle('show-back', goingForward);
-      }, delay + HALF_TURN_MS);
-
-      const endTimer = setTimeout(() => {
-        leaf.classList.remove('turning');
-        leaf.style.zIndex = '';
-        leaf.classList.toggle('buried-left', leafIdx < currentState - 1);
-      }, delay + TURN_MS + 40);
-
-      leafTimers.set(leaf, { start: startTimer, mid: midTimer, end: endTimer });
-    });
-
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(() => {
-      updateStackZ();
-      isAnimating = false;
-    }, indicesToTurn.length * 90 + TURN_MS + 60);
+    pumpNextFlip();
   }
 
   function showToast(msg) {
@@ -908,11 +964,11 @@
       return;
     }
 
-    if (currentState === 0) {
+    if (targetState === 0) {
       goToState(1);
       return;
     }
-    if (currentState === TOTAL_LEAVES) {
+    if (targetState === TOTAL_LEAVES) {
       if (e.clientX < window.innerWidth * 0.52) {
         goToState(TOTAL_LEAVES - 1);
       }
@@ -922,9 +978,9 @@
     const rect = document.getElementById('passport-book').getBoundingClientRect();
     const spineX = rect.left + rect.width * 0.5;
     if (e.clientX > spineX + 12) {
-      goToState(currentState + 1);
+      stepNext();
     } else if (e.clientX < spineX - 12) {
-      goToState(currentState - 1);
+      stepPrev();
     }
   });
 
@@ -1003,20 +1059,24 @@
   /* ------------------------------------------------------------------------
      INITIALIZE ALL ART & STATE
      ------------------------------------------------------------------------ */
-  function init() {
+  function initVisuals() {
     drawCuttingMat();
     renderLeatherTexture('leather-front', 7331);
     renderLeatherTexture('leather-back', 4119);
     renderCoverEmblem(0.36, 0.34);
     renderCompanionDots();
     buildSvgDecorations();
-    updateStackZ();
-    syncViewportMode(true);
   }
 
+  // Initialize book stack & responsive layout immediately (zero FOUC while fonts load)
+  updateStackZ();
+  syncViewportMode(true);
+  initVisuals();
+
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(init);
-  } else {
-    init();
+    document.fonts.ready.then(() => {
+      drawCuttingMat();
+      renderCoverEmblem(pointerX, pointerY);
+    });
   }
 })();

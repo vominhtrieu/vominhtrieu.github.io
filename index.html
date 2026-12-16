@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Trieu Vo — Engineer Handbook CV 2026</title>
+  <meta name="description" content="Interactive Engineer Handbook CV of Trieu Vo — Software Engineer with 5 years of experience in full-stack & high-scale fintech systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=Permanent+Marker&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cutting mat backdrop (4 layered canvases matching AI Studio Wrapped) -->
+  <div class="cutting-mat-stage" aria-hidden="true">
+    <canvas id="mat-canvas" class="mat-layer z-mat"></canvas>
+    <canvas id="canopy-multiply" class="mat-layer z-canopy blend-multiply"></canvas>
+    <canvas id="canopy-softlight" class="mat-layer z-canopy blend-soft-light"></canvas>
+  </div>
+
+  <!-- Top floating chrome -->
+  <header class="hud-top">
+    <div class="hud-left">
+      <button id="btn-home" class="hud-btn hud-btn-icon" aria-label="Back to cover" title="Back to Cover">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span class="hud-reveal-label">Cover</span>
+      </button>
+      <div class="hud-spread-pill" id="spread-indicator" aria-live="polite">
+        <span class="dot"></span>
+        <span id="spread-label">COVER · 2026</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <a id="btn-download" class="hud-btn hud-btn-pill" href="TrieuVoCV.pdf" download="TrieuVoCV.pdf" title="Download TrieuVoCV.pdf">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Download CV</span>
+      </a>
+      <button id="btn-share" class="hud-btn hud-btn-pill" title="Copy CV contact summary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>Share</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast callout -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon">✓</span>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <!-- Left / Right page navigation arrows -->
+  <button id="btn-prev" class="hud-btn nav-arrow nav-prev" aria-label="Previous page" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  <button id="btn-next" class="hud-btn nav-arrow nav-next" aria-label="Next page">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+
+  <!-- Main Interactive Stage -->
+  <main class="stage-viewport" role="region" aria-label="Trieu Vo — Engineer Handbook CV 2026">
+    <div class="stage-scaler" id="stage-scaler">
+      <div class="book-assembly" id="book-assembly" data-state="0">
+        <!-- Dynamic floor shadow under book -->
+        <div class="book-floor-shadow"></div>
+
+        <!-- Companion cream contact card shown beside closed back cover (State 7) -->
+        <aside class="companion-card" id="companion-card" aria-label="Contact Trieu Vo">
+          <div class="companion-header">
+            <div class="companion-title">What Will We<br />Build Next?</div>
+            <div class="companion-meta">Trieu Vo<br />2026</div>
+          </div>
+
+          <div class="companion-dot-art" aria-hidden="true">
+            <canvas id="companion-dot-canvas" width="280" height="176"></canvas>
+          </div>
+
+          <div class="companion-links">
+            <a href="mailto:minhtrieuvo600@gmail.com" class="companion-link-row">
+              <span class="cl-key">EMAIL</span>
+              <span class="cl-val">minhtrieuvo600@gmail.com</span>
+            </a>
+            <a href="tel:+84396210035" class="companion-link-row">
+              <span class="cl-key">PHONE</span>
+              <span class="cl-val">(+84) 396-210-035</span>
+            </a>
+            <a href="https://github.com/vominhtrieu" target="_blank" rel="noopener" class="companion-link-row">
+              <span class="cl-key">GITHUB</span>
+              <span class="cl-val">github.com/vominhtrieu</span>
+            </a>
+            <a href="https://linkedin.com/in/vominhtrieu" target="_blank" rel="noopener" class="companion-link-row">
+              <span class="cl-key">LINKEDIN</span>
+              <span class="cl-val">in/vominhtrieu</span>
+            </a>
+          </div>
+
+          <a href="mailto:minhtrieuvo600@gmail.com?subject=Software%20Engineer%20Opportunity%20%E2%80%94%20Trieu%20Vo" class="companion-cta">
+            <span>Get in touch with Trieu</span>
+            <span class="cta-arrow">→</span>
+          </a>
+        </aside>
+
+        <!-- 3D Book Spine & Pages -->
+        <div class="passport-book" id="passport-book">
+          <!-- ==================== LEAF 0: Front Cover / Spread 01 Left ==================== -->
+          <section class="leaf" data-leaf="0" style="--z-closed: 70; --z-open: 10;">
+            <!-- FRONT: Blue Pebbled Leather Cover -->
+            <div class="face face-front cover-front">
+              <canvas class="leather-canvas" id="leather-front"></canvas>
+              <div class="cover-stitch"></div>
+              <div class="cover-spine-crease"></div>
+              <div class="cover-foil-glint" id="cover-glint"></div>
+
+              <div class="cover-content">
+                <div class="cover-top-row">
+                  <span class="cover-corner">HO CHI MINH CITY</span>
+                  <span class="cover-corner">2026</span>
+                </div>
+                <h1 class="cover-title">
+                  <span>Engineer</span>
+                  <span>HANDBOOK</span>
+                </h1>
+
+                <div class="cover-emblem-wrap">
+                  <canvas id="cover-emblem" width="320" height="320"></canvas>
+                </div>
+
+                <!-- Minimal gold book ornament divider -->
+                <svg class="cover-chip-icon" viewBox="0 0 84 14" width="76" height="12" aria-hidden="true">
+                  <line x1="2" y1="7" x2="32" y2="7" stroke="#E8CA82" stroke-width="1.2" opacity="0.72"/>
+                  <polygon points="42,2 47,7 42,12 37,7" fill="none" stroke="#E8CA82" stroke-width="1.4"/>
+                  <circle cx="42" cy="7" r="1.4" fill="#E8CA82"/>
+                  <line x1="52" y1="7" x2="82" y2="7" stroke="#E8CA82" stroke-width="1.2" opacity="0.72"/>
+                </svg>
+
+                <div class="cover-footer-name">TRIEU VO</div>
+                <div class="cover-hint">Click to open book →</div>
+              </div>
+            </div>
+
+            <!-- BACK: Spread 01 Left — Identity & Bio -->
+            <div class="face face-back page-ivory">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-right"></div>
+              <div class="page-inner p1-left">
+                <div class="page-header-tag">
+                  <span class="num-pill">№ 01</span>
+                  <span class="tag-label">ENGINEER PROFILE</span>
+                </div>
+
+                <div class="p1-top-grid">
+                  <div class="dither-avatar-card">
+                    <img src="avatar.jpg" alt="Trieu Vo" class="avatar-photo" />
+                    <div class="avatar-corner tl"></div>
+                    <div class="avatar-corner tr"></div>
+                    <div class="avatar-corner bl"></div>
+                  </div>
+
+                  <div class="p1-stats-col">
+                    <div class="p1-stat">
+                      <span class="p1-stat-label">EXPERIENCE</span>
+                      <span class="p1-stat-val cobalt">5 YRS</span>
+                    </div>
+                    <div class="p1-stat">
+                      <span class="p1-stat-label">VOLUME PROCESSED</span>
+                      <span class="p1-stat-val">$2B+</span>
+                    </div>
+                    <div class="p1-stat">
+                      <span class="p1-stat-label">BASE</span>
+                      <span class="p1-stat-val sm">HCMC, VN</span>
+                    </div>
+                    <div class="p1-stat">
+                      <span class="p1-stat-label">CERTIFIED</span>
+                      <span class="p1-stat-val sm cobalt">AWS SAA</span>
+                    </div>
+                  </div>
+                </div>
+
+                <h2 class="p1-mega-name">TRIEU VO</h2>
+
+                <p class="p1-summary">
+                  Dedicated Software Engineer with 5 years building web &amp; high-volume fintech systems. Committed to clean architecture, reliability, and global team collaboration.
+                </p>
+
+                <div class="mrz-block" aria-label="Book index code">
+                  <div>BOOK&lt;VNM&lt;&lt;VO&lt;&lt;TRIEU&lt;&lt;SOFTWARE&lt;ENGINEER&lt;&lt;&lt;&lt;&lt;&lt;</div>
+                  <div>TV2026&lt;&lt;HCMC&lt;&lt;5YRS&lt;&lt;FULLSTACK&lt;&lt;READY&lt;&lt;&lt;&lt;&lt;&lt;26</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== LEAF 1: Spread 01 Right / Spread 02 Left ==================== -->
+          <section class="leaf" data-leaf="1" style="--z-closed: 60; --z-open: 20;">
+            <!-- FRONT: Spread 01 Right — Career Milestones Stamped -->
+            <div class="face face-front page-ivory">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-left"></div>
+              <div class="perf-strip" aria-hidden="true">TRIEU VO</div>
+
+              <div class="page-inner p1-right">
+                <h2 class="headline-condensed">CAREER, STAMPED</h2>
+                <p class="subhead-serif">8 milestones collected from 2018 to 2026.</p>
+
+                <div class="stamps-grid">
+                  <div class="passport-stamp stamp-cobalt" style="--rot: -7deg">
+                    <span class="st-top">AUG 2018</span>
+                    <span class="st-main">HCMUS</span>
+                    <span class="st-sub">GPA 3.58/4.0</span>
+                  </div>
+                  <div class="passport-stamp stamp-gold" style="--rot: 5deg">
+                    <span class="st-top">2019–2020</span>
+                    <span class="st-main">OLYMPIC</span>
+                    <span class="st-sub">3RD PRIZE</span>
+                  </div>
+                  <div class="passport-stamp stamp-emerald" style="--rot: -4deg">
+                    <span class="st-top">JUN 2021</span>
+                    <span class="st-main">PHENIKAA</span>
+                    <span class="st-sub">TOP TALENT</span>
+                  </div>
+                  <div class="passport-stamp stamp-ink" style="--rot: 6deg">
+                    <span class="st-top">APR 2022</span>
+                    <span class="st-main">KITE METRIC</span>
+                    <span class="st-sub">FULL-STACK</span>
+                  </div>
+                  <div class="passport-stamp stamp-coral" style="--rot: 4deg">
+                    <span class="st-top">JUN 2023</span>
+                    <span class="st-main">AWS SAA</span>
+                    <span class="st-sub">ARCHITECT</span>
+                  </div>
+                  <div class="passport-stamp stamp-cobalt" style="--rot: -6deg">
+                    <span class="st-top">2024 AWARD</span>
+                    <span class="st-main">ROOKIE</span>
+                    <span class="st-sub">OF THE YEAR</span>
+                  </div>
+                  <div class="passport-stamp stamp-emerald" style="--rot: 5deg">
+                    <span class="st-top">2024–2025</span>
+                    <span class="st-main">SUPERFUND</span>
+                    <span class="st-sub">2× FE DX</span>
+                  </div>
+                  <div class="passport-stamp stamp-coral" style="--rot: -5deg">
+                    <span class="st-top">SEP 2026</span>
+                    <span class="st-main">$2B+</span>
+                    <span class="st-sub">HERO CLEAR</span>
+                  </div>
+                </div>
+
+                <!-- Tilted HELLO my name is TRIEU sticker -->
+                <div class="hello-sticker" title="Hello! My name is Trieu">
+                  <div class="hello-top">
+                    <span class="hello-big">HELLO</span>
+                    <span class="hello-small">my name is</span>
+                  </div>
+                  <div class="hello-mid">TRIEU</div>
+                  <div class="hello-bot">SOFTWARE ENGINEER · CLASS OF 2022</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK: Spread 02 Left — Coral Full-Bleed Hero Clear -->
+            <div class="face face-back page-coral">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-right"></div>
+              <div class="spine-stitches-right" aria-hidden="true"></div>
+
+              <div class="page-inner p2-left">
+                <div class="page-header-tag">
+                  <span class="num-pill">№ 02</span>
+                  <span class="tag-label dark">EMPLOYMENT HERO · DEC 2025 – NOW</span>
+                </div>
+
+                <div class="p2-hero-block">
+                  <div class="p2-giant-num">$2B+</div>
+                  <div class="p2-giant-caption">processed via Hero Clear.</div>
+                </div>
+
+                <div class="p2-project-meta">
+                  <div class="p2-project-title">HERO CLEAR — CLEARING HOUSE SERVICE</div>
+                  <ul class="p2-bullets">
+                    <li>Scaled high-volume superannuation payment service processing <strong>millions of dollars &amp; events daily</strong> ($2B+ by Sep 2026).</li>
+                    <li>Engineered race-condition-free <strong>concurrent webhook handling</strong> &amp; strict <strong>state machine</strong> transitions.</li>
+                    <li>Built proactive <strong>anomaly detection</strong> to catch fraud, data inconsistencies &amp; abnormal behavior.</li>
+                    <li>Shipped comprehensive unit/E2E tests, Confluence RFCs &amp; cross-region collaboration (VN, UK, SEA, AU).</li>
+                  </ul>
+                  <div class="chip-row chip-dark">
+                    <span>Ruby on Rails</span><span>SQL</span><span>AWS</span><span>DataDog</span><span>Periscope</span><span>Claude Code</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== LEAF 2: Spread 02 Right (+ Fold-out Wall) / Spread 03 Left ==================== -->
+          <section class="leaf" data-leaf="2" style="--z-closed: 50; --z-open: 30;">
+            <!-- FRONT: Spread 02 Right — Coral Superfund + Interactive Fold-out Flap -->
+            <div class="face face-front page-coral has-gatefold">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-left"></div>
+              <div class="perf-strip dark" aria-hidden="true">HERO CLEAR</div>
+
+              <div class="page-inner p2-right">
+                <div class="award-ribbon">
+                  <span class="award-star">★</span>
+                  <span>2024 ROOKIE OF THE YEAR — EMPLOYMENT HERO</span>
+                </div>
+
+                <div class="p2-secondary-stat">
+                  <div class="p2-light-num">2×</div>
+                  <div class="p2-stat-rule">
+                    <span class="p2-rule-line"></span>
+                    <span class="p2-rule-label">faster frontend workflow</span>
+                  </div>
+                </div>
+
+                <div class="p2-project-meta">
+                  <div class="p2-project-title">SUPERFUND SERVICE · JAN 2024 – DEC 2025</div>
+                  <ul class="p2-bullets">
+                    <li>Led FE &amp; BE feature development for high-revenue product services.</li>
+                    <li>Identified &amp; fixed long-standing <strong>security vulnerabilities</strong> and critical workflow bugs.</li>
+                    <li>Boosted backend throughput via <strong>multi-threading, caching &amp; bulk-actions</strong>.</li>
+                    <li>Pioneered <strong>embedded component hot-reloading</strong> on partner sites — eliminating full bundle builds (2×+ FE speed).</li>
+                    <li>Built unit tests &amp; internal SQL analytics for revenue and performance reporting.</li>
+                  </ul>
+                  <div class="chip-row chip-dark">
+                    <span>Rails</span><span>Node.js</span><span>React</span><span>SQL</span><span>MixPanel</span><span>DataDog</span><span>AWS</span>
+                  </div>
+                </div>
+
+                <!-- Toggle button for Gatefold Career Wall -->
+                <button class="gatefold-trigger" id="btn-gatefold" type="button" aria-expanded="false">
+                  <span class="gf-kicker">CAREER WALL</span>
+                  <span class="gf-cta">OPEN FLAP →</span>
+                </button>
+              </div>
+
+              <!-- Interactive Fold-out Gatefold Panel (Inspired by "THE WALL") -->
+              <div class="gatefold-panel" id="gatefold-panel" aria-hidden="true">
+                <div class="gatefold-front-edge">
+                  <div class="gf-edge-title">THE<br/>WALL</div>
+                  <div class="gf-edge-sub">2018–2026<br/>engineering log.</div>
+                  <button class="gf-close-btn" id="btn-gatefold-close" type="button">← FOLD</button>
+                </div>
+                <div class="gatefold-inner">
+                  <div class="gf-head">
+                    <span>2018 — 2026</span>
+                    <span>TIMELINE</span>
+                  </div>
+                  <div class="gf-timeline">
+                    <div class="gf-row active">
+                      <span class="gf-yr">2026</span>
+                      <div class="gf-bar"><i style="width:100%"></i></div>
+                      <span class="gf-note">Hero Clear · $2B+</span>
+                    </div>
+                    <div class="gf-row active">
+                      <span class="gf-yr">2025</span>
+                      <div class="gf-bar"><i style="width:94%"></i></div>
+                      <span class="gf-note">Superfund → Hero Clear</span>
+                    </div>
+                    <div class="gf-row active">
+                      <span class="gf-yr">2024</span>
+                      <div class="gf-bar"><i style="width:88%"></i></div>
+                      <span class="gf-note">Rookie of the Year</span>
+                    </div>
+                    <div class="gf-row">
+                      <span class="gf-yr">2023</span>
+                      <div class="gf-bar"><i style="width:76%"></i></div>
+                      <span class="gf-note">AWS SAA · Payments</span>
+                    </div>
+                    <div class="gf-row">
+                      <span class="gf-yr">2022</span>
+                      <div class="gf-bar"><i style="width:70%"></i></div>
+                      <span class="gf-note">Kite Metric · Graduated</span>
+                    </div>
+                    <div class="gf-row">
+                      <span class="gf-yr">2021</span>
+                      <div class="gf-bar"><i style="width:58%"></i></div>
+                      <span class="gf-note">Phenikaa Top Talent</span>
+                    </div>
+                    <div class="gf-row">
+                      <span class="gf-yr">2020</span>
+                      <div class="gf-bar"><i style="width:45%"></i></div>
+                      <span class="gf-note">HCMUS Olympic 3rd</span>
+                    </div>
+                    <div class="gf-row">
+                      <span class="gf-yr">2018</span>
+                      <div class="gf-bar"><i style="width:32%"></i></div>
+                      <span class="gf-note">Started B.Sc SE</span>
+                    </div>
+                  </div>
+                  <div class="gf-legend">
+                    <span>IMPACT</span>
+                    <span class="gf-squares"><i></i><i></i><i></i><i></i></span>
+                    <span>5 YRS PRO</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK: Spread 03 Left — Kite Metric -->
+            <div class="face face-back page-ivory">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-right"></div>
+              <div class="spine-stitches-right dark-stitch" aria-hidden="true"></div>
+
+              <div class="page-inner p3-left">
+                <div class="page-header-tag">
+                  <span class="num-pill">№ 03</span>
+                  <span class="tag-label">EARLIER EXPEDITIONS</span>
+                </div>
+
+                <div class="p3-big-metric">
+                  <div class="p3-outline-num">21</div>
+                  <div class="p3-metric-text">months at <strong>Kite Metric</strong>.</div>
+                </div>
+
+                <div class="p3-role-sub">SOFTWARE ENGINEER · APR 2022 – JAN 2024 · HCMC</div>
+
+                <ul class="p3-bullets">
+                  <li>Developed full-stack features for a <strong>career coaching platform</strong> designed to help candidates land jobs.</li>
+                  <li>Implemented a <strong>payment gateway</strong> supporting both Shopify and standalone online stores.</li>
+                  <li>Collaborated across engineering &amp; product teams with crisp Notion technical documentation.</li>
+                </ul>
+
+                <div class="chip-row chip-cobalt">
+                  <span>Python</span><span>Django</span><span>Node.js</span><span>Express</span><span>React</span><span>Next.js</span><span>Chakra UI</span>
+                </div>
+
+                <!-- Left half of spanning career track -->
+                <div class="track-band track-left">
+                  <div class="track-dashed-top"></div>
+                  <div class="track-copy">If every role is a leg of the relay...</div>
+                  <div class="track-dashed-bot"></div>
+                  <div class="track-ticks">
+                    <span>2018 · HCMUS</span>
+                    <span>2021 · PHENIKAA</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== LEAF 3: Spread 03 Right / Spread 04 Left ==================== -->
+          <section class="leaf" data-leaf="3" style="--z-closed: 40; --z-open: 40;">
+            <!-- FRONT: Spread 03 Right — Phenikaa MaaS Race-Bib Card + Track Finish -->
+            <div class="face face-front page-ivory">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-left"></div>
+              <div class="perf-strip" aria-hidden="true">EXPEDITION</div>
+
+              <div class="page-inner p3-right">
+                <!-- Tilted Mint-Header Marathon Bib Card (matches AIS BUILD MARATHON card!) -->
+                <div class="bib-card">
+                  <div class="bib-header">PHENIKAA MAAS · 2021–2022</div>
+                  <div class="bib-body">
+                    <div class="bib-big">TOP</div>
+                    <div class="bib-sub">TALENT RECOGNITION 2021</div>
+                    <div class="bib-divider"></div>
+                    <div class="bib-footer">BACKEND ENGINEER · JUN 2021 – MAR 2022</div>
+                  </div>
+                </div>
+
+                <ul class="p3-bullets compact">
+                  <li>Built features for a <strong>school management system</strong> connecting teachers, students, and parents.</li>
+                  <li>Developed &amp; maintained APIs and Portals for <strong>MaaS Connect</strong> timekeeping module used across companies &amp; schools.</li>
+                  <li>Delivered FE &amp; BE <strong>data import/export</strong> workflows for the Bus Management System.</li>
+                </ul>
+
+                <div class="chip-row chip-mint">
+                  <span>Golang</span><span>Gin</span><span>Qor</span><span>PostgreSQL</span><span>Node.js</span><span>AngularJS</span><span>Material UI</span>
+                </div>
+
+                <!-- Right half of spanning career track -->
+                <div class="track-band track-right">
+                  <div class="track-flag" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <rect x="3" y="2" width="4" height="4" fill="#1e1d1b"/>
+                      <rect x="11" y="2" width="4" height="4" fill="#1e1d1b"/>
+                      <rect x="7" y="6" width="4" height="4" fill="#1e1d1b"/>
+                      <rect x="15" y="6" width="4" height="4" fill="#1e1d1b"/>
+                      <rect x="3" y="10" width="4" height="4" fill="#1e1d1b"/>
+                      <rect x="11" y="10" width="4" height="4" fill="#1e1d1b"/>
+                      <line x1="19" y1="2" x2="19" y2="23" stroke="#1e1d1b" stroke-width="1.8"/>
+                    </svg>
+                  </div>
+                  <div class="track-loop"></div>
+                  <div class="track-copy">5 years of production momentum.</div>
+                  <div class="track-ticks">
+                    <span>2022 · KITE</span>
+                    <span>2026 · HERO CLEAR</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK: Spread 04 Left — Canary Yellow Technical Arsenal -->
+            <div class="face face-back page-yellow">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-right"></div>
+
+              <div class="page-inner p4-left">
+                <div class="page-header-tag">
+                  <span class="num-pill">№ 04</span>
+                  <span class="tag-label dark">TECHNICAL ARSENAL</span>
+                </div>
+
+                <h2 class="p4-title">Full-Stack Craft,<br/><em>end to end.</em></h2>
+
+                <div class="skills-ledger">
+                  <div class="sk-row">
+                    <span class="sk-cat">LANGUAGES</span>
+                    <span class="sk-items">JavaScript · Python · Ruby · Go</span>
+                  </div>
+                  <div class="sk-row">
+                    <span class="sk-cat">BACK-END</span>
+                    <span class="sk-items">Rails · Django · NestJS · Node.js · Express.js</span>
+                  </div>
+                  <div class="sk-row">
+                    <span class="sk-cat">FRONT-END</span>
+                    <span class="sk-items">React · Next.js · HTML · CSS · Material UI · Lodash</span>
+                  </div>
+                  <div class="sk-row">
+                    <span class="sk-cat">DATABASE</span>
+                    <span class="sk-items">PostgreSQL · SQL</span>
+                  </div>
+                  <div class="sk-row">
+                    <span class="sk-cat">DEVOPS &amp; OBS</span>
+                    <span class="sk-items">AWS · Docker · DataDog · Periscope · MixPanel</span>
+                  </div>
+                  <div class="sk-row">
+                    <span class="sk-cat">AI WORKFLOW</span>
+                    <span class="sk-items">Claude Code · Cursor · GitHub Copilot</span>
+                  </div>
+                  <div class="sk-row">
+                    <span class="sk-cat">TESTING</span>
+                    <span class="sk-items">RSpec · Jest</span>
+                  </div>
+                  <div class="sk-row">
+                    <span class="sk-cat">SPOKEN</span>
+                    <span class="sk-items">Vietnamese · English (TOEIC 780 / SW 310)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== LEAF 4: Spread 04 Right / Spread 05 Left ==================== -->
+          <section class="leaf" data-leaf="4" style="--z-closed: 30; --z-open: 50;">
+            <!-- FRONT: Spread 04 Right — 2x2 Serrated Skill Stamps + Die-Cut Sticker -->
+            <div class="face face-front page-ivory">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-left"></div>
+              <div class="perf-strip" aria-hidden="true">CORE SKILLS</div>
+
+              <div class="page-inner p4-right">
+                <h2 class="p4-serif-title">Skills Stamped &amp; Active</h2>
+                <div class="p4-mono-sub">PRODUCTION CAPABILITIES READY TO DEPLOY</div>
+
+                <div class="visa-frame">
+                  <div class="visa-grid">
+                    <div class="visa-stamp visa-mint" tabindex="0">
+                      <span class="v-kicker">BADGE 2026</span>
+                      <span class="v-title">FINTECH SCALE</span>
+                      <span class="v-sub">RAILS · STATE MACHINES · WEBHOOKS</span>
+                    </div>
+                    <div class="visa-stamp visa-blush" tabindex="0">
+                      <span class="v-kicker">BADGE 2026</span>
+                      <span class="v-title">FRONTEND DX</span>
+                      <span class="v-sub">REACT · NEXT.JS · HOT RELOAD</span>
+                    </div>
+                    <div class="visa-stamp visa-lavender" tabindex="0">
+                      <span class="v-kicker">BADGE 2026</span>
+                      <span class="v-title">CLOUD &amp; DATA</span>
+                      <span class="v-sub">AWS SAA · DOCKER · POSTGRESQL</span>
+                    </div>
+                    <div class="visa-stamp visa-butter" tabindex="0">
+                      <span class="v-kicker">BADGE 2026</span>
+                      <span class="v-title">AI-NATIVE ENG</span>
+                      <span class="v-sub">CLAUDE CODE · CURSOR · COPILOT</span>
+                    </div>
+                  </div>
+                  <p class="visa-footnote">Production-proven across VN, UK, SEA &amp; Australia teams.</p>
+                </div>
+
+                <!-- Die-cut Illustrated Sticker Overlapping Right Edge -->
+                <div class="diecut-sticker" aria-label="Full-Stack Builder 5 Years sticker">
+                  <svg viewBox="0 0 150 156" width="142" height="148">
+                    <defs>
+                      <filter id="sticker-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#102018" flood-opacity="0.28"/>
+                      </filter>
+                    </defs>
+                    <g filter="url(#sticker-shadow)">
+                      <!-- Thick white die-cut silhouette -->
+                      <path d="M24,36 C24,22 46,16 75,16 C104,16 126,22 126,36 L136,72 C142,92 136,118 122,126 L124,136 C124,142 118,146 110,146 L40,146 C32,146 26,142 26,136 L28,126 C14,118 8,92 14,72 Z" fill="#FFFFFF"/>
+                      <!-- Top banner -->
+                      <rect x="28" y="23" width="94" height="22" rx="11" fill="#F1666D"/>
+                      <text x="75" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, sans-serif" font-weight="900" font-size="10.5" letter-spacing="0.6">SHIPPED LIVE</text>
+                      <!-- Retro starburst + code emblem -->
+                      <circle cx="75" cy="83" r="35" fill="#3A54E8"/>
+                      <circle cx="75" cy="83" r="29" fill="none" stroke="#F6CF38" stroke-width="2" stroke-dasharray="4 3"/>
+                      <path d="M62,74 L52,83 L62,92 M88,74 L98,83 L88,92 M79,70 L71,96" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <!-- Gold star spark -->
+                      <path d="M108,52 L111,60 L119,63 L111,66 L108,74 L105,66 L97,63 L105,60 Z" fill="#F6CF38" stroke="#1E1D1B" stroke-width="1.2"/>
+                      <!-- Bottom ribbon -->
+                      <rect x="33" y="121" width="84" height="20" rx="5" fill="#1E1D1B"/>
+                      <text x="75" y="135" text-anchor="middle" fill="#74E3B6" font-family="Space Mono, monospace" font-weight="700" font-size="10.5" letter-spacing="0.8">5 YRS EXP</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK: Spread 05 Left — Electric Cobalt Blue Education & GPA Dial -->
+            <div class="face face-back page-cobalt">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-right"></div>
+
+              <div class="page-inner p5-left">
+                <div class="page-header-tag">
+                  <span class="num-pill pill-white">№ 05</span>
+                  <span class="tag-label light">EDUCATION &amp; HONORS</span>
+                </div>
+
+                <div class="p5-hero-copy">
+                  <div class="p5-kicker">Graduated in Software Engineering</div>
+                  <div class="p5-display-white">HCMUS</div>
+                  <div class="p5-display-gold">3.58 GPA.</div>
+                </div>
+
+                <!-- Radial GPA / Honor Ring Dial (echoing 9AM-2PM clock ring!) -->
+                <div class="gpa-dial-wrap">
+                  <svg viewBox="0 0 220 220" width="186" height="186" class="gpa-dial-svg" id="gpa-dial-svg">
+                    <text x="110" y="96" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-family="Space Mono, monospace" font-size="9" letter-spacing="1.2">CUMULATIVE</text>
+                    <text x="110" y="120" text-anchor="middle" fill="#F6CF38" font-family="Anton, sans-serif" font-size="27" letter-spacing="1">3.58 / 4.0</text>
+                    <text x="110" y="137" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="Space Mono, monospace" font-size="8.5">2018 – 2022</text>
+                  </svg>
+                </div>
+
+                <div class="p5-edu-details">
+                  <div class="p5-uni">Ho Chi Minh University of Science</div>
+                  <div class="p5-honors">
+                    <div class="honor-pill">🥉 3rd Prize · HCMUS Olympic 2020</div>
+                    <div class="honor-pill">🏅 Consolation Prize · HCMUS Olympic 2019</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== LEAF 5: Spread 05 Right / Spread 06 Left ==================== -->
+          <section class="leaf" data-leaf="5" style="--z-closed: 20; --z-open: 60;">
+            <!-- FRONT: Spread 05 Right — Peeking Vintage Postcard + Certifications -->
+            <div class="face face-front page-ivory has-top-postcard">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-left"></div>
+              <div class="perf-strip" aria-hidden="true">CREDENTIALS</div>
+
+              <!-- Vintage Scenic Postcard Peeking Over Top Edge -->
+              <div class="vintage-postcard" aria-label="Greetings from Ho Chi Minh City postcard">
+                <div class="pc-kicker">Greetings from</div>
+                <svg viewBox="0 0 180 130" class="pc-art">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#D9E8E3"/>
+                      <stop offset="55%" stop-color="#F6E3BC"/>
+                      <stop offset="100%" stop-color="#F2B880"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="180" height="130" fill="url(#skyGrad)"/>
+                  <circle cx="122" cy="48" r="19" fill="#F4A340"/>
+                  <!-- Stylized Saigon skyline silhouette -->
+                  <path d="M0,104 L18,92 L35,98 L54,84 L62,84 L62,60 L72,54 L80,60 L80,86 L95,86 L104,42 L112,34 L117,64 L126,64 L126,88 L145,80 L165,92 L180,86 L180,130 L0,130 Z" fill="#1F3B36"/>
+                  <!-- Water reflection lines -->
+                  <rect x="0" y="106" width="180" height="24" fill="#142926"/>
+                  <line x1="102" y1="114" x2="140" y2="114" stroke="#F4A340" stroke-width="2" opacity="0.6"/>
+                  <line x1="108" y1="120" x2="134" y2="120" stroke="#F4A340" stroke-width="1.5" opacity="0.4"/>
+                  <text x="90" y="122" text-anchor="middle" fill="#F6E3BC" font-family="Anton, sans-serif" font-size="14" letter-spacing="1.4">HO CHI MINH CITY</text>
+                </svg>
+                <div class="pc-foot">VIETNAM · BUILDER BASE</div>
+              </div>
+
+              <div class="page-inner p5-right">
+                <div class="p5-right-intro">
+                  <div class="p5-right-eyebrow">CERTIFICATIONS</div>
+                  <h3 class="p5-right-heading">Verified craft &amp; cloud fluency.</h3>
+                </div>
+
+                <div class="cert-list">
+                  <div class="cert-card featured">
+                    <div class="cert-top">
+                      <span class="cert-date">JUN 2023</span>
+                      <span class="cert-badge">CLOUD</span>
+                    </div>
+                    <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
+                  </div>
+                  <div class="cert-card">
+                    <div class="cert-top">
+                      <span class="cert-date">JUN 2022</span>
+                      <span class="cert-badge alt">BACKEND</span>
+                    </div>
+                    <div class="cert-name">Upwork Skill Certification — JavaScript Back-end Development</div>
+                  </div>
+                </div>
+
+                <!-- Bar chart echo (matching Mon-Sun bar chart on Spread 05 right) -->
+                <div class="score-bars">
+                  <div class="sb-header">ENGLISH PROFICIENCY · SEP 2022</div>
+                  <div class="sb-row">
+                    <div class="sb-meta"><span>TOEIC L&amp;R</span><strong>780 / 990</strong></div>
+                    <div class="sb-track"><div class="sb-fill" style="width: 78.8%"></div></div>
+                  </div>
+                  <div class="sb-row">
+                    <div class="sb-meta"><span>TOEIC S&amp;W</span><strong>310 / 400</strong></div>
+                    <div class="sb-track"><div class="sb-fill gold" style="width: 77.5%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK: Spread 06 Left — By The Numbers Ledger -->
+            <div class="face face-back page-ivory">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-right"></div>
+
+              <div class="page-inner p6-left">
+                <div class="page-header-tag">
+                  <span class="num-pill">№ 06</span>
+                  <span class="tag-label">CAREER LEDGER</span>
+                </div>
+
+                <h2 class="p6-serif-head">Trieu's career,<br/>by the numbers.</h2>
+
+                <div class="ledger-rows">
+                  <div class="ledger-row">
+                    <span class="ledger-num">$2B+</span>
+                    <span class="ledger-pill pill-coral">payments processed</span>
+                  </div>
+                  <div class="ledger-row">
+                    <span class="ledger-num">5</span>
+                    <span class="ledger-pill pill-gold">years shipping web</span>
+                  </div>
+                  <div class="ledger-row">
+                    <span class="ledger-num">2×</span>
+                    <span class="ledger-pill pill-mint">frontend DX speedup</span>
+                  </div>
+                  <div class="ledger-row">
+                    <span class="ledger-num">3.58</span>
+                    <span class="ledger-pill pill-cobalt">HCMUS SE GPA</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== LEAF 6: Spread 06 Right / Back Leather Cover ==================== -->
+          <section class="leaf" data-leaf="6" style="--z-closed: 10; --z-open: 70;">
+            <!-- FRONT: Spread 06 Right — Ship Together + Customs Stamp + Gold Foil Seal -->
+            <div class="face face-front page-ivory">
+              <div class="page-grain"></div>
+              <div class="page-gutter-shadow-left"></div>
+              <div class="perf-strip" aria-hidden="true">TRIEU VO</div>
+
+              <div class="page-inner p6-right">
+                <h2 class="p6-coral-headline">BUILD<br/>TOGETHER?</h2>
+                <div class="p6-rule"></div>
+
+                <p class="p6-pitch">
+                  Open to impactful Software Engineering roles — building resilient backend platforms, crisp frontend experiences, and AI-accelerated engineering workflows.
+                </p>
+
+                <div class="p6-quick-contact">
+                  <button class="qc-chip" data-copy="minhtrieuvo600@gmail.com" type="button">
+                    <span class="qc-k">EMAIL</span>
+                    <span class="qc-v">minhtrieuvo600@gmail.com</span>
+                  </button>
+                  <button class="qc-chip" data-copy="(+84) 396-210-035" type="button">
+                    <span class="qc-k">MOBILE</span>
+                    <span class="qc-v">(+84) 396-210-035</span>
+                  </button>
+                  <div class="qc-row-pair">
+                    <a class="qc-chip link" href="https://github.com/vominhtrieu" target="_blank" rel="noopener">
+                      <span class="qc-k">GITHUB</span>
+                      <span class="qc-v">@vominhtrieu ↗</span>
+                    </a>
+                    <a class="qc-chip link" href="https://linkedin.com/in/vominhtrieu" target="_blank" rel="noopener">
+                      <span class="qc-k">LINKEDIN</span>
+                      <span class="qc-v">@vominhtrieu ↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Bottom Stamp + Gold Foil Seal (matches EXIT 2026 + RENEWED 2027!) -->
+                <div class="p6-seals-row">
+                  <div class="customs-stamp">
+                    <div class="cs-top">SOFTWARE ENGINEER</div>
+                    <div class="cs-main">READY 2026</div>
+                    <div class="cs-bot">CLEARED · HCMC</div>
+                  </div>
+
+                  <div class="gold-foil-seal" aria-label="Verified 2026 gold foil seal">
+                    <svg viewBox="0 0 120 120" width="96" height="96" id="gold-seal-svg">
+                      <defs>
+                        <radialGradient id="goldGrad" cx="35%" cy="30%" r="70%">
+                          <stop offset="0%" stop-color="#FFF2B2"/>
+                          <stop offset="35%" stop-color="#E5B94C"/>
+                          <stop offset="72%" stop-color="#B98422"/>
+                          <stop offset="100%" stop-color="#7E560E"/>
+                        </radialGradient>
+                        <linearGradient id="goldRim" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#FFF5C3"/>
+                          <stop offset="50%" stop-color="#C9942A"/>
+                          <stop offset="100%" stop-color="#FCE490"/>
+                        </linearGradient>
+                      </defs>
+                      <g id="seal-teeth"></g>
+                      <circle cx="60" cy="60" r="42" fill="url(#goldGrad)" stroke="url(#goldRim)" stroke-width="2"/>
+                      <circle cx="60" cy="60" r="35" fill="none" stroke="rgba(90,56,4,0.45)" stroke-width="1" stroke-dasharray="2 2"/>
+                      <text x="60" y="51" text-anchor="middle" fill="#4A2F05" font-family="Space Mono, monospace" font-weight="700" font-size="8" letter-spacing="1.2">VERIFIED</text>
+                      <text x="60" y="70" text-anchor="middle" fill="#3B2303" font-family="Archivo, sans-serif" font-weight="900" font-size="21">2026</text>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK: Closed Back Pebbled Leather Cover -->
+            <div class="face face-back cover-back">
+              <canvas class="leather-canvas" id="leather-back"></canvas>
+              <div class="cover-stitch back-stitch"></div>
+              <div class="cover-spine-crease right-crease"></div>
+
+              <div class="back-cover-content">
+                <div class="debossed-logo" aria-hidden="true">
+                  <svg viewBox="0 0 96 96" width="76" height="76">
+                    <polygon points="48,6 88,48 48,90 8,48" fill="none" stroke="rgba(26,5,11,0.58)" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M36,36 L24,48 L36,60 M60,36 L72,48 L60,60 M52,33 L44,63" fill="none" stroke="rgba(26,5,11,0.62)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="back-cover-label">TRIEU VO · ENGINEER HANDBOOK</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Subtle bottom jump dots & mobile thumb controls -->
+  <nav class="hud-bottom" aria-label="Book page navigation">
+    <button id="btn-prev-mobile" class="hud-btn mobile-nav-btn" aria-label="Previous page" disabled>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+
+    <div class="dot-nav" id="dot-nav">
+      <button class="dot-btn active" data-goto="0" aria-label="Cover" title="Cover"></button>
+      <button class="dot-btn" data-goto="1" aria-label="Spread 01: Profile" title="01 · Profile & Milestones"></button>
+      <button class="dot-btn" data-goto="2" aria-label="Spread 02: Employment Hero" title="02 · Employment Hero ($2B+)"></button>
+      <button class="dot-btn" data-goto="3" aria-label="Spread 03: Kite Metric & Phenikaa" title="03 · Kite Metric & Phenikaa"></button>
+      <button class="dot-btn" data-goto="4" aria-label="Spread 04: Technical Skills" title="04 · Skills & Badges"></button>
+      <button class="dot-btn" data-goto="5" aria-label="Spread 05: Education & Certs" title="05 · HCMUS & Certifications"></button>
+      <button class="dot-btn" data-goto="6" aria-label="Spread 06: Summary & Contact" title="06 · Numbers & Contact"></button>
+      <button class="dot-btn" data-goto="7" aria-label="Back Cover & Card" title="Back Cover & Contact Card"></button>
+    </div>
+
+    <div class="mobile-progress-pill" id="mobile-progress-pill" aria-live="polite">
+      <span id="mobile-page-num">1 / 15</span>
+      <span class="mp-sep">·</span>
+      <span id="mobile-page-title">COVER</span>
+    </div>
+
+    <button id="btn-next-mobile" class="hud-btn mobile-nav-btn" aria-label="Next page">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </nav>
+
+  <!-- Clean Print / ATS Resume Sheet (only visible when printing) -->
+  <article class="print-resume" aria-hidden="true">
+    <header class="pr-header">
+      <h1>TRIEU VO</h1>
+      <p class="pr-role">Software Engineer · Ho Chi Minh City, Vietnam</p>
+      <p class="pr-contact">(+84) 396-210-035 · minhtrieuvo600@gmail.com · github.com/vominhtrieu · linkedin.com/in/vominhtrieu</p>
+    </header>
+    <section class="pr-sec">
+      <h2>Summary</h2>
+      <p>Dedicated and passionate software engineer with 5 years of experience in web development. Seeking opportunities to further enhance skills and knowledge in a professional environment, collaborating with experienced professionals and staying updated with industry trends.</p>
+    </section>
+    <section class="pr-sec">
+      <h2>Experience</h2>
+      <div class="pr-entry">
+        <div class="pr-row"><strong>Software Engineer — Employment Hero</strong><span>Dec 2025 – Now · Ho Chi Minh City</span></div>
+        <p class="pr-note">Reward: Winner of the 2024 "Rookie of the Year" award for outstanding newcomer.</p>
+        <p class="pr-sub"><strong>Hero Clear — Clearing House Service (Dec 2025 – Present)</strong></p>
+        <ul>
+          <li>Built and scaled Hero Clear, a high-volume superannuation payment service processing millions of dollars and millions of events daily, with over $2 billion processed as of September 2026.</li>
+          <li>Designed robust handling for concurrent webhook events, preventing race conditions and ensuring consistent transaction and data states.</li>
+          <li>Built an anomaly detection system to identify unusual patterns and proactively detect potential fraud, data inconsistencies, and abnormal system behavior.</li>
+          <li>Designed and implemented a state machine to enforce valid state transitions and prevent invalid or inconsistent data changes.</li>
+          <li>Developed comprehensive unit and end-to-end tests, Confluence solution documents, AI-assisted workflows (Claude Code, Cursor, Copilot), and collaborated across VN, UK, SEA, and Australia.</li>
+          <li>Technologies: Ruby on Rails, SQL, DataDog, Periscope, AWS.</li>
+        </ul>
+        <p class="pr-sub"><strong>Superfund Service (Jan 2024 – Dec 2025)</strong></p>
+        <ul>
+          <li>Led development of revenue-critical features across Frontend and Backend.</li>
+          <li>Identified and resolved long-standing security vulnerabilities and critical workflow bugs.</li>
+          <li>Improved system performance using multi-threading, caching, and bulk-actions.</li>
+          <li>Increased frontend development speed by 2×+ by introducing hot reloading of embedded components directly on partner websites.</li>
+          <li>Wrote unit tests (FE/BE) and internal SQL queries for revenue, analytics, and performance reports.</li>
+          <li>Technologies: Ruby on Rails, Node.js, React.js, JavaScript, SQL, DataDog, MixPanel, Periscope, AWS.</li>
+        </ul>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><strong>Software Engineer — Kite Metric</strong><span>Apr 2022 – Jan 2024 · Ho Chi Minh City</span></div>
+        <ul>
+          <li>Developed Frontend and Backend features for a career coaching system helping candidates land jobs.</li>
+          <li>Implemented a payment gateway for Shopify and standalone stores; documented technical specs in Notion.</li>
+          <li>Technologies: Python, Node.js, React.js, Next.js, Django, Express.js, Chakra UI.</li>
+        </ul>
+      </div>
+      <div class="pr-entry">
+        <div class="pr-row"><strong>Backend Engineer — Phenikaa MaaS</strong><span>Jun 2021 – Mar 2022 · Ho Chi Minh City</span></div>
+        <ul>
+          <li>Recognized as one of the most talented personnel in the company in 2021.</li>
+          <li>Developed features for a school management system, APIs &amp; portals for MaaS Connect timekeeping, and FE/BE import/export for Bus Management System.</li>
+          <li>Technologies: Golang, PostgreSQL, Qor, Gin, Node.js, AngularJS, Restify, Material UI.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="pr-sec">
+      <h2>Education</h2>
+      <div class="pr-row"><strong>Ho Chi Minh University of Science — B.Sc. in Software Engineering</strong><span>Aug 2018 – Aug 2022</span></div>
+      <ul>
+        <li>Cumulative GPA: 3.58/4.00 · 3rd prize in HCMUS Olympic 2020 · Consolation prize in HCMUS Olympic 2019</li>
+      </ul>
+    </section>
+    <section class="pr-sec">
+      <h2>Skills &amp; Certifications</h2>
+      <p><strong>Programming:</strong> JavaScript, Python, Ruby, Go · <strong>Back-end:</strong> Rails, Django, NestJS, Node.js, Express.js · <strong>Front-end:</strong> React, Next.js, HTML, CSS, Material UI, Lodash · <strong>Database:</strong> PostgreSQL, SQL · <strong>DevOps/Tools:</strong> AWS, Docker, Periscope, MixPanel, DataDog · <strong>AI/Testing:</strong> Claude Code, Cursor, GitHub Copilot, RSpec, Jest</p>
+      <p><strong>Certifications:</strong> AWS Certified Solutions Architect – Associate (Jun 2023) · Upwork JS Back-end Certification (Jun 2022) · TOEIC 780/990 (Sep 2022) · TOEIC SW 310/400 (Sep 2022)</p>
+    </section>
+  </article>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

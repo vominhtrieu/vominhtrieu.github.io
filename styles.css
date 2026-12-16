@@ -597,18 +597,18 @@ html, body {
   visibility: visible !important;
 }
 
-/* Back of HELLO my name is TRIEU sticker peeking out bottom-left (flush clip at x=0) */
+/* Back of HELLO my name is TRIEU sticker peeking out bottom-left (flush above 22px corner curve) */
 .backing-hello {
-  bottom: 4px;
+  bottom: 22px;
   right: 100%;
   width: 34px;
-  height: 136px;
+  height: 132px;
   overflow: hidden;
 }
 
 .backing-hello-inner {
   position: absolute;
-  bottom: 14px;
+  bottom: 12px;
   left: 10px;
   width: 212px;
   height: 112px;
@@ -1247,7 +1247,7 @@ html, body {
 /* Coral "HELLO my name is TRIEU" sticker */
 .hello-sticker {
   position: absolute;
-  bottom: 18px;
+  bottom: 32px;
   right: -24px;
   width: 212px;
   border-radius: 14px;
@@ -2658,7 +2658,7 @@ body.is-mobile .book-assembly.gatefold-open[data-state="2"] {
 /* Slightly tuck protruding stickers on phones so full page stays maximum size without clipping */
 body.is-mobile .hello-sticker {
   right: -10px;
-  bottom: 14px;
+  bottom: 28px;
   transform: rotate(4deg) scale(0.92);
 }
 

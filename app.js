@@ -614,8 +614,8 @@
       const filledSegs = 21; // 3.58 / 4.00 ≈ 89.5%
       const cx = 110;
       const cy = 110;
-      const rIn = 62;
-      const rOut = 84;
+      const rIn = 64;
+      const rOut = 86;
 
       for (let i = 0; i < totalSegs; i++) {
         const a0 = ((i / totalSegs) * 360 - 90 + 2.5) * (Math.PI / 180);

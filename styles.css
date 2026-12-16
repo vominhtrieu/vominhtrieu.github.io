@@ -597,42 +597,64 @@ html, body {
   visibility: visible !important;
 }
 
-/* Back of HELLO my name is TRIEU sticker peeking out bottom-left */
+/* Back of HELLO my name is TRIEU sticker peeking out bottom-left (flush clip at x=0) */
 .backing-hello {
-  bottom: 20px;
-  left: -24px;
-  width: 25px;
-  height: 104px;
-  border-radius: 12px 0 0 12px;
-  background: linear-gradient(90deg, #ece8de 0%, #f5f2ea 65%, #e2ddd2 100%);
-  box-shadow: -5px 8px 18px rgba(6, 16, 22, 0.30);
-  transform-origin: right center;
-  transform: rotate(-4deg);
-}
-
-/* Back of SHIPPED LIVE die-cut sticker peeking out mid-left */
-.backing-diecut {
-  top: 210px;
-  left: -42px;
-  width: 42px;
-  height: 148px;
+  bottom: 4px;
+  right: 100%;
+  width: 34px;
+  height: 136px;
   overflow: hidden;
-  transform-origin: right center;
-  transform: rotate(-5deg);
-  filter: drop-shadow(-4px 6px 8px rgba(6, 16, 22, 0.30));
 }
 
-/* Back of Greetings from HCMC postcard peeking out top near spine */
+.backing-hello-inner {
+  position: absolute;
+  bottom: 14px;
+  left: 10px;
+  width: 212px;
+  height: 112px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #ede9df 0%, #f5f2ea 60%, #e4dfd4 100%);
+  box-shadow: -4px 8px 16px rgba(6, 16, 22, 0.28);
+  transform: rotate(-5deg);
+}
+
+/* Back of SHIPPED LIVE die-cut sticker peeking out mid-left (exact mirrored silhouette, flush clip at x=0) */
+.backing-diecut {
+  top: 194px;
+  right: 100%;
+  width: 58px;
+  height: 178px;
+  overflow: hidden;
+}
+
+.backing-diecut-inner {
+  position: absolute;
+  top: 16px;
+  left: 12px;
+  display: block;
+  transform: scaleX(-1) rotate(8deg);
+  filter: drop-shadow(-3px 6px 8px rgba(6, 16, 22, 0.28));
+}
+
+/* Back of Greetings from HCMC postcard peeking out top near spine (flush clip at y=0) */
 .backing-postcard {
-  top: -34px;
-  right: 34px;
-  width: 172px;
-  height: 36px;
-  border-radius: 5px 5px 0 0;
+  bottom: 100%;
+  right: 22px;
+  width: 198px;
+  height: 50px;
+  overflow: hidden;
+}
+
+.backing-postcard-inner {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  width: 174px;
+  height: 110px;
+  border-radius: 5px;
   background: linear-gradient(180deg, #f5f2ea 0%, #e7e2d6 100%);
-  box-shadow: 0 -4px 16px rgba(6, 16, 22, 0.24);
-  transform-origin: bottom center;
-  transform: rotate(2.5deg);
+  box-shadow: 0 -4px 14px rgba(6, 16, 22, 0.24);
+  transform: rotate(3deg);
 }
 
 /* Realistic paper turning shade overlay */
@@ -2650,17 +2672,29 @@ body.is-mobile .vintage-postcard {
 }
 
 body.is-mobile .backing-hello {
-  left: -12px;
+  width: 18px;
+}
+
+body.is-mobile .backing-hello-inner {
+  left: 6px;
   transform: rotate(-4deg) scale(0.92);
 }
 
 body.is-mobile .backing-diecut {
-  left: -18px;
-  transform: rotate(-7deg) scale(0.86);
+  width: 26px;
+}
+
+body.is-mobile .backing-diecut-inner {
+  left: 6px;
+  transform: scaleX(-1) rotate(7deg) scale(0.86);
 }
 
 body.is-mobile .backing-postcard {
-  top: -28px;
+  height: 36px;
+}
+
+body.is-mobile .backing-postcard-inner {
+  top: 8px;
 }
 
 body.is-mobile .cover-hint {

@@ -575,12 +575,64 @@ html, body {
   visibility: hidden !important;
 }
 
-/* Allow stickers / postcards / gatefolds to intentionally overflow selected faces */
+/* Allow stickers / postcards / gatefolds / backing tabs to intentionally overflow selected faces */
 .face.has-gatefold,
 .face.has-top-postcard,
+.face.has-backing,
 .leaf[data-leaf="1"] .face-front,
 .leaf[data-leaf="4"] .face-front {
   overflow: visible;
+}
+
+/* Realistic matte paper backing tabs peeking from the flipped outer edge
+   (mirrors the protruding postcard, die-cut sticker & HELLO tag when flipped!) */
+.tab-backing {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Keep flipped backing tabs peeking out even when their leaf is buried in the left stack */
+.leaf.show-back .tab-backing {
+  visibility: visible !important;
+}
+
+/* Back of HELLO my name is TRIEU sticker peeking out bottom-left */
+.backing-hello {
+  bottom: 20px;
+  left: -24px;
+  width: 25px;
+  height: 104px;
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(90deg, #ece8de 0%, #f5f2ea 65%, #e2ddd2 100%);
+  box-shadow: -5px 8px 18px rgba(6, 16, 22, 0.30);
+  transform-origin: right center;
+  transform: rotate(-4deg);
+}
+
+/* Back of SHIPPED LIVE die-cut sticker peeking out mid-left */
+.backing-diecut {
+  top: 210px;
+  left: -42px;
+  width: 42px;
+  height: 148px;
+  overflow: hidden;
+  transform-origin: right center;
+  transform: rotate(-5deg);
+  filter: drop-shadow(-4px 6px 8px rgba(6, 16, 22, 0.30));
+}
+
+/* Back of Greetings from HCMC postcard peeking out top near spine */
+.backing-postcard {
+  top: -34px;
+  right: 34px;
+  width: 172px;
+  height: 36px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #f5f2ea 0%, #e7e2d6 100%);
+  box-shadow: 0 -4px 16px rgba(6, 16, 22, 0.24);
+  transform-origin: bottom center;
+  transform: rotate(2.5deg);
 }
 
 /* Realistic paper turning shade overlay */
@@ -2594,6 +2646,20 @@ body.is-mobile .diecut-sticker {
 }
 
 body.is-mobile .vintage-postcard {
+  top: -28px;
+}
+
+body.is-mobile .backing-hello {
+  left: -12px;
+  transform: rotate(-4deg) scale(0.92);
+}
+
+body.is-mobile .backing-diecut {
+  left: -18px;
+  transform: rotate(-7deg) scale(0.86);
+}
+
+body.is-mobile .backing-postcard {
   top: -28px;
 }
 

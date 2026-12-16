@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6F2333"/>
+      <stop offset="55%" stop-color="#4F1623"/>
+      <stop offset="100%" stop-color="#310B14"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4D0"/>
+      <stop offset="50%" stop-color="#EAC97E"/>
+      <stop offset="100%" stop-color="#BC8D38"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded leather-book icon tile -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <!-- Subtle gold inner stitch frame -->
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="url(#gold)" stroke-width="1.2" stroke-dasharray="2.5 2.5" opacity="0.45"/>
+  <!-- Outer gold diamond crest -->
+  <polygon points="32,11 53,32 32,53 11,32" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Crisp </> engineering monogram -->
+  <path d="M25.5,25.5 L19,32 L25.5,38.5 M38.5,25.5 L45,32 L38.5,38.5 M34.2,23.5 L29.8,40.5" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
